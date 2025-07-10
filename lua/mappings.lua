@@ -6,6 +6,7 @@ local map = vim.keymap.set
 
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
+map("t", "<C-Space>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
 -- VSCode-like keybindings for common actions
 map("n", "<leader>.", "<cmd>Telescope find_files<CR>", { desc = "Find files" })

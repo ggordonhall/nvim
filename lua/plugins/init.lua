@@ -1,7 +1,7 @@
 return {
   {
     "stevearc/conform.nvim",
-    -- event = 'BufWritePre', -- uncomment for format on save
+    event = "BufWritePre", -- format on save
     opts = require "configs.conform",
   },
 
@@ -14,8 +14,8 @@ return {
   },
 
   {
-    'mrcjkb/rustaceanvim',
-    version = '^6', -- Recommended
+    "mrcjkb/rustaceanvim",
+    version = "^6", -- Recommended
     lazy = false, -- This plugin is already lazy
     config = function()
       vim.g.rustaceanvim = {
@@ -36,29 +36,30 @@ return {
   },
 
   {
-    'rust-lang/rust.vim',
+    "rust-lang/rust.vim",
     ft = "rust",
     init = function()
-      vim.g.rustfmt_autosave = 1
-    end
+      -- Disabled autosave as we're using conform.nvim for formatting
+      vim.g.rustfmt_autosave = 0
+    end,
   },
 
   {
-    'saecki/crates.nvim',
-    tag = 'stable',
-    ft = {"toml"},
+    "saecki/crates.nvim",
+    tag = "stable",
+    ft = { "toml" },
     config = function()
-        require('crates').setup({
-          completion = {
-            cmp = {
-              enabled = true
-        }
+      require("crates").setup {
+        completion = {
+          cmp = {
+            enabled = true,
+          },
+        },
       }
-    })
 
-    require('cmp').setup.buffer({
-      sources = {{ name = "crates" }}
-    })
+      require("cmp").setup.buffer {
+        sources = { { name = "crates" } },
+      }
     end,
   },
 
@@ -67,23 +68,23 @@ return {
     dependencies = {
       "nvim-lua/plenary.nvim", -- Required for git operations
     },
-    cmd = { "Claude" },
+    cmd = { "ClaudeCode" },
     config = function()
-      require("claude-code").setup({
+      require("claude-code").setup {
         window = {
-          position = "vertical"
-        }
-      })
-    end
+          position = "vertical",
+        },
+      }
+    end,
   },
 
   {
     "williamboman/mason-lspconfig.nvim",
     config = function()
-      require("mason-lspconfig").setup({
+      require("mason-lspconfig").setup {
         ensure_installed = { "basedpyright" },
         automatic_installation = true,
-      })
+      }
     end,
   },
 
@@ -93,7 +94,7 @@ return {
     cmd = "Copilot",
     event = "InsertEnter",
     config = function()
-      require("copilot").setup({
+      require("copilot").setup {
         panel = {
           enabled = true,
           auto_refresh = false,
@@ -102,11 +103,11 @@ return {
             jump_next = "]]",
             accept = "<CR>",
             refresh = "gr",
-            open = "<M-CR>"
+            open = "<M-CR>",
           },
           layout = {
             position = "bottom", -- | top | left | right
-            ratio = 0.4
+            ratio = 0.4,
           },
         },
         suggestion = {
@@ -133,18 +134,18 @@ return {
           cvs = false,
           ["."] = false,
         },
-        copilot_node_command = 'node', -- Node.js version must be > 18.x
+        copilot_node_command = "node", -- Node.js version must be > 18.x
         server_opts_overrides = {},
-      })
+      }
     end,
   },
-  
+
   {
     "zbirenbaum/copilot-cmp",
-    dependencies = { 
+    dependencies = {
       "zbirenbaum/copilot.lua",
     },
-    config = function ()
+    config = function()
       require("copilot_cmp").setup()
     end,
   },
@@ -157,7 +158,6 @@ return {
       return require "configs.cmp"
     end,
   },
-
 
   -- test new blink
   -- { import = "nvchad.blink.lazyspec" },

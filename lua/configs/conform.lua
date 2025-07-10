@@ -1,6 +1,7 @@
 local options = {
   formatters_by_ft = {
     lua = { "stylua" },
+    rust = { "rustfmt" },
     python = {
       "ruff_fix",
       "ruff_format",
