@@ -65,5 +65,9 @@ map("n", "<leader>ih", function()
   vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
 end, { desc = "Toggle inlay hints" })
 
+-- Copilot commands
+map("n", "<leader>cs", "<cmd>Copilot status<CR>", { desc = "Copilot status" })
+map("n", "<leader>cp", "<cmd>Copilot panel<CR>", { desc = "Copilot panel" })
+
 
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
