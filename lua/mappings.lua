@@ -60,5 +60,10 @@ map("n", "<leader>rn", "<cmd>lua vim.lsp.buf.rename()<CR>", { desc = "Rename sym
 map("n", "<S-A-f>", "<cmd>lua vim.lsp.buf.format()<CR>", { desc = "Format code" })
 map("n", "<leader>fm", "<cmd>lua vim.lsp.buf.format()<CR>", { desc = "Format code" })
 
+-- Toggle inlay hints
+map("n", "<leader>ih", function()
+  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+end, { desc = "Toggle inlay hints" })
+
 
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")

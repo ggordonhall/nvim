@@ -67,7 +67,7 @@ return {
     dependencies = {
       "nvim-lua/plenary.nvim", -- Required for git operations
     },
-    cmd = { "ClaudeCode" },
+    cmd = { "Claude" },
     config = function()
       require("claude-code").setup({
         window = {
