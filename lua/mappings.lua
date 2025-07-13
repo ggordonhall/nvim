@@ -49,17 +49,12 @@ map("n", "<C-S-w>", "<cmd>bd!<CR>", { desc = "Force close current buffer" })
 map("n", "<C-tab>", "<cmd>bn<CR>", { desc = "Next buffer" })
 map("n", "<C-S-tab>", "<cmd>bp<CR>", { desc = "Previous buffer" })
 
--- Quick save (VSCode Ctrl+S)
-map("n", "<C-s>", "<cmd>w<CR>", { desc = "Save file" })
-map("i", "<C-s>", "<Esc><cmd>w<CR>a", { desc = "Save file (insert mode)" })
+-- Quick save (VSCode Cmd+S)
+map("n", "<D-s>", "<cmd>w<CR>", { desc = "Save file" })
+map("i", "<D-s>", "<Esc><cmd>w<CR>a", { desc = "Save file (insert mode)" })
 
 -- Rename (VSCode F2)
-map("n", "<F2>", "<cmd>lua vim.lsp.buf.rename()<CR>", { desc = "Rename symbol" })
 map("n", "<leader>rn", "<cmd>lua vim.lsp.buf.rename()<CR>", { desc = "Rename symbol" })
-
--- Format code (VSCode Shift+Alt+F)
-map("n", "<S-A-f>", "<cmd>lua vim.lsp.buf.format()<CR>", { desc = "Format code" })
-map("n", "<leader>fm", "<cmd>lua vim.lsp.buf.format()<CR>", { desc = "Format code" })
 
 -- Toggle inlay hints
 map("n", "<leader>ih", function()
@@ -70,5 +65,32 @@ end, { desc = "Toggle inlay hints" })
 map("n", "<leader>cs", "<cmd>Copilot status<CR>", { desc = "Copilot status" })
 map("n", "<leader>cp", "<cmd>Copilot panel<CR>", { desc = "Copilot panel" })
 
+-- Better window navigation (using leader key to avoid macOS conflicts)
+map("n", "<leader>h", "<C-w>h", { desc = "Go to left window" })
+map("n", "<leader>j", "<C-w>j", { desc = "Go to lower window" })
+map("n", "<leader>k", "<C-w>k", { desc = "Go to upper window" })
+map("n", "<leader>l", "<C-w>l", { desc = "Go to right window" })
 
--- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
+-- Resize windows (Option + arrows work well on macOS)
+map("n", "<M-Up>", ":resize +2<CR>", { desc = "Increase window height" })
+map("n", "<M-Down>", ":resize -2<CR>", { desc = "Decrease window height" })
+map("n", "<M-Left>", ":vertical resize -2<CR>", { desc = "Decrease window width" })
+map("n", "<M-Right>", ":vertical resize +2<CR>", { desc = "Increase window width" })
+
+-- Move lines up/down (Option+j/k is already set above, working well on macOS)
+
+-- Better indenting
+map("v", "<", "<gv", { desc = "Indent left" })
+map("v", ">", ">gv", { desc = "Indent right" })
+
+-- Quickfix navigation
+map("n", "[q", ":cprevious<CR>", { desc = "Previous quickfix" })
+map("n", "]q", ":cnext<CR>", { desc = "Next quickfix" })
+
+-- Diagnostic navigation
+map("n", "[d", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
+map("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
+map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic" })
+
+-- ClaudeCode integration
+map("n", "<leader>cc", "<cmd>ClaudeCode<CR>", { desc = "Open ClaudeCode" })
