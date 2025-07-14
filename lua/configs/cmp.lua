@@ -71,6 +71,8 @@ local options = {
   mapping = {
     ["<C-p>"] = cmp.mapping.select_prev_item(),
     ["<C-n>"] = cmp.mapping.select_next_item(),
+    ["<Up>"] = cmp.mapping.select_prev_item(),
+    ["<Down>"] = cmp.mapping.select_next_item(),
     ["<C-d>"] = cmp.mapping.scroll_docs(-4),
     ["<C-f>"] = cmp.mapping.scroll_docs(4),
     ["<C-Space>"] = cmp.mapping.complete(),
@@ -85,9 +87,9 @@ local options = {
       if cmp.visible() then
         -- If nothing is selected, select the first item
         if not cmp.get_selected_entry() then
-          cmp.select_next_item({ behavior = cmp.SelectBehavior.Select })
+          cmp.select_next_item { behavior = cmp.SelectBehavior.Select }
         else
-          cmp.confirm({ select = true })
+          cmp.confirm { select = true }
         end
       elseif require("luasnip").expand_or_jumpable() then
         vim.fn.feedkeys(vim.api.nvim_replace_termcodes("<Plug>luasnip-expand-or-jump", true, true, true), "")
@@ -122,6 +124,7 @@ local options = {
   },
 }
 
-options = vim.tbl_deep_extend("force", options, require("nvchad.cmp"))
+options = vim.tbl_deep_extend("force", options, require "nvchad.cmp")
 
 return options
+
