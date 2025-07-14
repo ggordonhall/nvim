@@ -44,10 +44,8 @@ map("n", "N", "Nzzzv", { desc = "Previous search result (centered)" })
 map("n", "<Esc>", "<cmd>noh<CR>", { desc = "Clear search highlighting" })
 
 -- File navigation (VSCode-style)
-map("n", "<C-w>", "<cmd>bd<CR>", { desc = "Close current buffer" })
 map("n", "<C-S-w>", "<cmd>bd!<CR>", { desc = "Force close current buffer" })
-map("n", "<C-tab>", "<cmd>bn<CR>", { desc = "Next buffer" })
-map("n", "<C-S-tab>", "<cmd>bp<CR>", { desc = "Previous buffer" })
+map("n", "<S-tab>", "<cmd>bp<CR>", { desc = "Previous buffer" })
 
 -- Quick save (VSCode Cmd+S)
 map("n", "<D-s>", "<cmd>w<CR>", { desc = "Save file" })
@@ -72,10 +70,10 @@ map("n", "<leader>k", "<C-w>k", { desc = "Go to upper window" })
 map("n", "<leader>l", "<C-w>l", { desc = "Go to right window" })
 
 -- Resize windows (Option + arrows work well on macOS)
-map("n", "<M-Up>", ":resize +2<CR>", { desc = "Increase window height" })
-map("n", "<M-Down>", ":resize -2<CR>", { desc = "Decrease window height" })
-map("n", "<M-Left>", ":vertical resize -2<CR>", { desc = "Decrease window width" })
-map("n", "<M-Right>", ":vertical resize +2<CR>", { desc = "Increase window width" })
+map("n", "<C-S-Up>", ":resize +4<CR>", { desc = "Increase window height" })
+map("n", "<C-S-Down>", ":resize -2<CR>", { desc = "Decrease window height" })
+map("n", "<C-S-Right>", ":vertical resize -2<CR>", { desc = "Decrease window width" })
+map("n", "<C-S-Left>", ":vertical resize +2<CR>", { desc = "Increase window width" })
 
 -- Move lines up/down (Option+j/k is already set above, working well on macOS)
 
