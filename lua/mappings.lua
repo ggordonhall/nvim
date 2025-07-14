@@ -6,7 +6,6 @@ local map = vim.keymap.set
 
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
-map("t", "<C-Space>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
 -- VSCode-like keybindings for common actions
 map("n", "<leader>.", "<cmd>Telescope find_files<CR>", { desc = "Find files" })
@@ -18,6 +17,14 @@ map("n", "<C-q>", function()
 end, { desc = "Toggle horizontal terminal" })
 
 -- Terminal mode mappings
+map("t", "<C-Space>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
+map("t", "<C-w>", "<C-\\><C-n><C-w>", { desc = "Exit terminal and enter window mode" })
+-- Exit terminal mode and resize
+map("t", "<C-S-Up>", "<C-\\><C-n>:resize +4<CR>", { desc = "Increase window height" })
+map("t", "<C-S-Down>", "<C-\\><C-n>:resize -2<CR>", { desc = "Decrease window height" })
+map("t", "<C-S-Right>", "<C-\\><C-n>:vertical resize -2<CR>", { desc = "Decrease window width" })
+map("t", "<C-S-Left>", "<C-\\><C-n>:vertical resize +2<CR>", { desc = "Increase window width" })
+
 map("t", "<C-q>", function()
   require("nvchad.term").toggle { pos = "sp", id = "htoggleTerm" }
 end, { desc = "Toggle terminal from terminal mode" })
