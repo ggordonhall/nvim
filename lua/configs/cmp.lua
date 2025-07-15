@@ -84,14 +84,7 @@ local options = {
     },
 
     ["<Tab>"] = cmp.mapping(function(fallback)
-      if cmp.visible() then
-        -- If nothing is selected, select the first item
-        if not cmp.get_selected_entry() then
-          cmp.select_next_item { behavior = cmp.SelectBehavior.Select }
-        else
-          cmp.confirm { select = true }
-        end
-      elseif require("luasnip").expand_or_jumpable() then
+      if require("luasnip").expand_or_jumpable() then
         vim.fn.feedkeys(vim.api.nvim_replace_termcodes("<Plug>luasnip-expand-or-jump", true, true, true), "")
       else
         fallback()
