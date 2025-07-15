@@ -4,6 +4,10 @@ require "nvchad.mappings"
 
 local map = vim.keymap.set
 
+-- Unmap Ctrl+C from yank all
+vim.keymap.del("n", "<C-c>")
+
+map("n", "<leader>ya", ":%y+<CR>", { desc = "Yank all to clipboard" })
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
 
@@ -96,6 +100,13 @@ map("n", "]q", ":cnext<CR>", { desc = "Next quickfix" })
 map("n", "[d", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
 map("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
 map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic" })
+
+map("n", "<D-j>", ":m .+1<CR>==", { desc = "Move line down" })
+map("n", "<D-k>", ":m .-2<CR>==", { desc = "Move line up" })
+
+-- Move multiple lines in visual mode
+map("v", "<D-j>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+map("v", "<D-k>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
 -- ClaudeCode integration
 map("n", "<leader>cc", "<cmd>ClaudeCode<CR>", { desc = "Open ClaudeCode" })
