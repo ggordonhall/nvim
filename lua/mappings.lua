@@ -23,6 +23,7 @@ end, { desc = "Toggle horizontal terminal" })
 -- Terminal mode mappings
 map("t", "<C-Space>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 map("t", "<C-w>", "<C-\\><C-n><C-w>", { desc = "Exit terminal and enter window mode" })
+
 -- Exit terminal mode and resize
 map("t", "<C-S-Up>", "<C-\\><C-n>:resize +4<CR>", { desc = "Increase window height" })
 map("t", "<C-S-Down>", "<C-\\><C-n>:resize -2<CR>", { desc = "Decrease window height" })
@@ -46,6 +47,10 @@ map("n", "<leader>fw", "<cmd>Telescope grep_string<CR>", { desc = "Search word u
 
 -- Search within current file
 map("n", "<leader>ff", "/", { desc = "Search in current file" })
+
+-- Toggle comment lines and selections
+map("n", "<C-/>", "gcc", { desc = "Toggle comment line", remap = true })
+map("v", "<C-/>", "gc", { desc = "Toggle comment selection", remap = true })
 
 -- Navigation within search results
 map("n", "n", "nzzzv", { desc = "Next search result (centered)" })
@@ -74,39 +79,31 @@ end, { desc = "Toggle inlay hints" })
 map("n", "<leader>cs", "<cmd>Copilot status<CR>", { desc = "Copilot status" })
 map("n", "<leader>cp", "<cmd>Copilot panel<CR>", { desc = "Copilot panel" })
 
--- Better window navigation (using leader key to avoid macOS conflicts)
-map("n", "<leader>h", "<C-w>h", { desc = "Go to left window" })
-map("n", "<leader>j", "<C-w>j", { desc = "Go to lower window" })
-map("n", "<leader>k", "<C-w>k", { desc = "Go to upper window" })
-map("n", "<leader>l", "<C-w>l", { desc = "Go to right window" })
-
 -- Resize windows (Option + arrows work well on macOS)
 map("n", "<C-S-Up>", ":resize +4<CR>", { desc = "Increase window height" })
 map("n", "<C-S-Down>", ":resize -2<CR>", { desc = "Decrease window height" })
 map("n", "<C-S-Right>", ":vertical resize -2<CR>", { desc = "Decrease window width" })
 map("n", "<C-S-Left>", ":vertical resize +2<CR>", { desc = "Increase window width" })
 
--- Move lines up/down (Option+j/k is already set above, working well on macOS)
-
 -- Better indenting
 map("v", "<", "<gv", { desc = "Indent left" })
 map("v", ">", ">gv", { desc = "Indent right" })
 
 -- Quickfix navigation
-map("n", "[q", ":cprevious<CR>", { desc = "Previous quickfix" })
-map("n", "]q", ":cnext<CR>", { desc = "Next quickfix" })
+map("n", "<leader>qp", ":cprevious<CR>", { desc = "Previous quickfix" })
+map("n", "<leader>qn", ":cnext<CR>", { desc = "Next quickfix" })
 
 -- Diagnostic navigation
-map("n", "[d", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
-map("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
+map("n", "<leader>dp", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
+map("n", "<leader>dn", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
 map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic" })
 
-map("n", "<D-j>", ":m .+1<CR>==", { desc = "Move line down" })
-map("n", "<D-k>", ":m .-2<CR>==", { desc = "Move line up" })
+map("n", "<C-S-j>", ":m .+1<CR>==", { desc = "Move line down" })
+map("n", "<C-S-k>", ":m .-2<CR>==", { desc = "Move line up" })
 
 -- Move multiple lines in visual mode
-map("v", "<D-j>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
-map("v", "<D-k>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
+map("v", "<C-S-j>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+map("v", "<C-S-k>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
 -- ClaudeCode integration
 map("n", "<leader>cc", "<cmd>ClaudeCode<CR>", { desc = "Open ClaudeCode" })
