@@ -6,6 +6,14 @@ return {
       diagnostics = {
         enable = true,
       },
+      -- Disable window picker to open files in current window
+      actions = {
+        open_file = {
+          window_picker = {
+            enable = false,
+          },
+        },
+      },
     })
   end,
 }

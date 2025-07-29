@@ -64,21 +64,6 @@ return {
   },
 
   {
-    "greggh/claude-code.nvim",
-    dependencies = {
-      "nvim-lua/plenary.nvim", -- Required for git operations
-    },
-    cmd = { "ClaudeCode" },
-    config = function()
-      require("claude-code").setup {
-        window = {
-          position = "vertical",
-        },
-      }
-    end,
-  },
-
-  {
     "williamboman/mason-lspconfig.nvim",
     config = function()
       require("mason-lspconfig").setup {
