@@ -79,6 +79,7 @@ end, { desc = "Toggle inlay hints" })
 map("n", "<leader>cs", "<cmd>Copilot status<CR>", { desc = "Copilot status" })
 map("n", "<leader>cp", "<cmd>Copilot panel<CR>", { desc = "Copilot panel" })
 
+
 -- Resize windows (Option + arrows work well on macOS)
 map("n", "<C-S-Up>", ":resize +4<CR>", { desc = "Increase window height" })
 map("n", "<C-S-Down>", ":resize -2<CR>", { desc = "Decrease window height" })
@@ -105,5 +106,8 @@ map("n", "<C-S-k>", ":m .-2<CR>==", { desc = "Move line up" })
 map("v", "<C-S-j>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
 map("v", "<C-S-k>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
--- ClaudeCode integration
-map("n", "<leader>cc", "<cmd>ClaudeCode<CR>", { desc = "Open ClaudeCode" })
+
+-- Manual formatting
+map("n", "<leader>fm", function()
+  require("conform").format({ async = true, lsp_fallback = true })
+end, { desc = "Format file" })

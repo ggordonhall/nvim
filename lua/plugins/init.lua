@@ -96,11 +96,11 @@ return {
           },
         },
         suggestion = {
-          enabled = false, -- Disable inline suggestions since we're using cmp
-          auto_trigger = false,
+          enabled = true,
+          auto_trigger = true,
           debounce = 75,
           keymap = {
-            accept = "<M-l>",
+            accept = "<Tab>",
             accept_word = false,
             accept_line = false,
             next = "<M-]>",
@@ -125,20 +125,9 @@ return {
     end,
   },
 
-  {
-    "zbirenbaum/copilot-cmp",
-    dependencies = {
-      "zbirenbaum/copilot.lua",
-    },
-    config = function()
-      require("copilot_cmp").setup()
-    end,
-  },
-
   -- Override default cmp configuration
   {
     "hrsh7th/nvim-cmp",
-    dependencies = { "zbirenbaum/copilot-cmp" },
     opts = function()
       return require "configs.cmp"
     end,
@@ -166,6 +155,41 @@ return {
         "yaml",
         "markdown",
         "markdown_inline",
+      },
+    },
+  },
+
+  {
+    "okuuva/auto-save.nvim",
+    event = { "InsertLeave", "TextChanged" },
+    opts = {
+      enabled = true,
+      trigger_events = {
+        immediate_save = { "BufLeave", "FocusLost" },
+        defer_save = { "InsertLeave", "TextChanged" },
+        cancel_deferred_save = { "InsertEnter" },
+      },
+      write_all_buffers = false,
+      debounce_delay = 1000,
+      condition = function(buf)
+        local fn = vim.fn
+        local utils = require("auto-save.utils.data")
+
+        if fn.getbufvar(buf, "&modifiable") == 1 and
+            utils.not_in(fn.getbufvar(buf, "&filetype"), {}) then
+          return true
+        end
+        return false
+      end,
+      callbacks = {
+        before_saving = function()
+          -- Disable format on save for auto-save
+          vim.g.disable_autoformat = true
+        end,
+        after_saving = function()
+          -- Re-enable format on save after auto-save
+          vim.g.disable_autoformat = false
+        end,
       },
     },
   },

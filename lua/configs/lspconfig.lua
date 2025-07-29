@@ -77,7 +77,17 @@ lspconfig.eslint.setup {
   filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
 }
 
-local servers = { "html", "cssls" }
-vim.lsp.enable(servers)
+-- HTML and CSS language servers
+lspconfig.html.setup {
+  on_attach = on_attach,
+  on_init = on_init,
+  capabilities = capabilities,
+}
+
+lspconfig.cssls.setup {
+  on_attach = on_attach,
+  on_init = on_init,
+  capabilities = capabilities,
+}
 
 -- read :h vim.lsp.config for changing options of lsp servers 
