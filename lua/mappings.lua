@@ -99,12 +99,13 @@ map("n", "<leader>dp", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" 
 map("n", "<leader>dn", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
 map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic" })
 
-map("n", "<C-S-j>", ":m .+1<CR>==", { desc = "Move line down" })
-map("n", "<C-S-k>", ":m .-2<CR>==", { desc = "Move line up" })
+-- Move lines with Ctrl+j/k (vim-style movement)
+map("n", "<C-j>", ":m .+1<CR>==", { desc = "Move line down" })
+map("n", "<C-k>", ":m .-2<CR>==", { desc = "Move line up" })
 
 -- Move multiple lines in visual mode
-map("v", "<C-S-j>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
-map("v", "<C-S-k>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
+map("v", "<C-j>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+map("v", "<C-k>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
 
 -- Manual formatting
