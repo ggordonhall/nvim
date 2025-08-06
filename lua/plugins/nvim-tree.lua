@@ -6,6 +6,10 @@ return {
       diagnostics = {
         enable = true,
       },
+      filters = {
+        git_ignored = false, -- Show git ignored files
+        dotfiles = false, -- Show dotfiles
+      },
       -- Disable window picker to open files in current window
       actions = {
         open_file = {

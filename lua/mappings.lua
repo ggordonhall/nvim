@@ -11,9 +11,9 @@ map("n", "<leader>ya", ":%y+<CR>", { desc = "Yank all to clipboard" })
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
 
--- VSCode-like keybindings for common actions
-map("n", "<leader>.", "<cmd>Telescope find_files<CR>", { desc = "Find files" })
-map("n", "<C-p>", "<cmd>Telescope find_files<CR>", { desc = "Find files (VSCode style)" })
+-- Delete lines without yanking
+map("n", "<leader>d", '"_dd', { desc = "Delete without yanking" })
+map("v", "<leader>d", '"_d', { desc = "Delete selection without yanking" })
 
 -- Terminal toggle (horizontal only)
 map("n", "<C-q>", function()
@@ -44,6 +44,7 @@ map("n", "gt", "<cmd>lua vim.lsp.buf.type_definition()<CR>", { desc = "Go to typ
 -- Project-wide search with ripgrep
 map("n", "<leader>fg", "<cmd>Telescope live_grep<CR>", { desc = "Live grep search" })
 map("n", "<leader>fw", "<cmd>Telescope grep_string<CR>", { desc = "Search word under cursor" })
+map("n", "<leader>.", "<cmd>Telescope find_files<CR>", { desc = "Find files" })
 
 -- Search within current file
 map("n", "<leader>ff", "/", { desc = "Search in current file" })
@@ -79,7 +80,6 @@ end, { desc = "Toggle inlay hints" })
 map("n", "<leader>cs", "<cmd>Copilot status<CR>", { desc = "Copilot status" })
 map("n", "<leader>cp", "<cmd>Copilot panel<CR>", { desc = "Copilot panel" })
 
-
 -- Resize windows (Option + arrows work well on macOS)
 map("n", "<C-S-Up>", ":resize +4<CR>", { desc = "Increase window height" })
 map("n", "<C-S-Down>", ":resize -2<CR>", { desc = "Decrease window height" })
@@ -100,15 +100,14 @@ map("n", "<leader>dn", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
 map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic" })
 
 -- Move lines with Ctrl+j/k (vim-style movement)
-map("n", "<C-j>", ":m .+1<CR>==", { desc = "Move line down" })
-map("n", "<C-k>", ":m .-2<CR>==", { desc = "Move line up" })
+map("n", "<C-k>", ":m .+1<CR>==", { desc = "Move line down" })
+map("n", "<C-j>", ":m .-2<CR>==", { desc = "Move line up" })
 
 -- Move multiple lines in visual mode
-map("v", "<C-j>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
-map("v", "<C-k>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
-
+map("v", "<C-k>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+map("v", "<C-j>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
 -- Manual formatting
 map("n", "<leader>fm", function()
-  require("conform").format({ async = true, lsp_fallback = true })
+  require("conform").format { async = true, lsp_fallback = true }
 end, { desc = "Format file" })
