@@ -13,7 +13,7 @@ local options = {
     javascriptreact = { "prettier" },
     typescriptreact = { "prettier" },
 
-    json = { "prettier" },
+    json = { "jq" },
     css = { "prettier" },
     html = { "prettier" },
   },

@@ -8,6 +8,7 @@ local map = vim.keymap.set
 vim.keymap.del("n", "<C-c>")
 
 map("n", "<leader>ya", ":%y+<CR>", { desc = "Yank all to clipboard" })
+map("n", "<leader>bd", ":bdelete<CR>", { desc = "Close current buffer" })
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
 
@@ -44,7 +45,7 @@ map("n", "gt", "<cmd>lua vim.lsp.buf.type_definition()<CR>", { desc = "Go to typ
 -- Project-wide search with ripgrep
 map("n", "<leader>fg", "<cmd>Telescope live_grep<CR>", { desc = "Live grep search" })
 map("n", "<leader>fw", "<cmd>Telescope grep_string<CR>", { desc = "Search word under cursor" })
-map("n", "<leader>.", "<cmd>Telescope find_files<CR>", { desc = "Find files" })
+map("n", "<leader>.", "<cmd>Telescope find_files hidden=true<CR>", { desc = "Find files including hidden" })
 
 -- Search within current file
 map("n", "<leader>ff", "/", { desc = "Search in current file" })
