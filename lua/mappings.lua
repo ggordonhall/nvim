@@ -15,6 +15,8 @@ map("i", "jk", "<ESC>")
 -- Delete lines without yanking
 map("n", "<leader>d", '"_dd', { desc = "Delete without yanking" })
 map("v", "<leader>d", '"_d', { desc = "Delete selection without yanking" })
+map("n", "<leader>dw", '"_dw', { desc = "Delete word without yanking" })
+map("n", "<leader>df", '"_ggdG', { desc = "Delete entire file without yanking" })
 
 -- Terminal toggle (horizontal only)
 map("n", "<C-q>", function()
