@@ -67,10 +67,6 @@ map("n", "<Esc>", "<cmd>noh<CR>", { desc = "Clear search highlighting" })
 map("n", "<C-S-w>", "<cmd>bd!<CR>", { desc = "Force close current buffer" })
 map("n", "<S-tab>", "<cmd>bp<CR>", { desc = "Previous buffer" })
 
--- Quick save (VSCode Cmd+S)
-map("n", "<D-s>", "<cmd>w<CR>", { desc = "Save file" })
-map("i", "<D-s>", "<Esc><cmd>w<CR>a", { desc = "Save file (insert mode)" })
-
 -- Rename (VSCode F2)
 map("n", "<leader>rn", "<cmd>lua vim.lsp.buf.rename()<CR>", { desc = "Rename symbol" })
 

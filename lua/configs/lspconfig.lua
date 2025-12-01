@@ -1,30 +1,29 @@
-require("nvchad.configs.lspconfig").defaults()
-local nvchad_on_attach = require("nvchad.configs.lspconfig").on_attach
-local on_init = require("nvchad.configs.lspconfig").on_init
-local capabilities = require("nvchad.configs.lspconfig").capabilities
+-- LspAttach autocommand replaces on_attach
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    local bufnr = args.buf
 
-local lspconfig = require "lspconfig"
+    -- Enable inlay hints if the client supports it
+    if client and client.server_capabilities.inlayHintProvider then
+      vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+    end
 
--- Custom on_attach that enables inlay hints
-local on_attach = function(client, bufnr)
-  nvchad_on_attach(client, bufnr)
-  
-  -- Enable inlay hints if the client supports it
-  if client.server_capabilities.inlayHintProvider then
-    vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
-  end
-end
+    -- Add any buffer-local keymaps or settings here
+  end,
+})
 
--- Configure basedpyright
-lspconfig.basedpyright.setup {
-  on_attach = on_attach,
-  on_init = on_init,
-  capabilities = capabilities,
+vim.lsp.config("*", {
+  capabilities = require("cmp_nvim_lsp").default_capabilities(),
+})
+
+-- basedpyright
+vim.lsp.config("basedpyright", {
   filetypes = { "python" },
   settings = {
     basedpyright = {
       analysis = {
-        typeCheckingMode = "basic", -- Less strict than "strict"
+        typeCheckingMode = "basic",
         inlayHints = {
           variableTypes = true,
           functionReturnTypes = true,
@@ -34,12 +33,10 @@ lspconfig.basedpyright.setup {
       },
     },
   },
-}
+})
 
-lspconfig.ts_ls.setup {
-  on_attach = on_attach,
-  on_init = on_init,
-  capabilities = capabilities,
+-- TypeScript/JavaScript
+vim.lsp.config("ts_ls", {
   filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
   settings = {
     typescript = {
@@ -67,27 +64,24 @@ lspconfig.ts_ls.setup {
       },
     },
   },
-}
+})
 
 -- ESLint
-lspconfig.eslint.setup {
-  on_attach = on_attach,
-  on_init = on_init,
-  capabilities = capabilities,
+vim.lsp.config("eslint", {
   filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
-}
+})
 
--- HTML and CSS language servers
-lspconfig.html.setup {
-  on_attach = on_attach,
-  on_init = on_init,
-  capabilities = capabilities,
-}
+-- HTML
+vim.lsp.config("html", {})
 
-lspconfig.cssls.setup {
-  on_attach = on_attach,
-  on_init = on_init,
-  capabilities = capabilities,
-}
+-- CSS
+vim.lsp.config("cssls", {})
 
--- read :h vim.lsp.config for changing options of lsp servers 
+-- Enable all configured servers
+vim.lsp.enable {
+  "basedpyright",
+  "ts_ls",
+  "eslint",
+  "html",
+  "cssls",
+}

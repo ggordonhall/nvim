@@ -5,7 +5,6 @@ return {
     opts = require "configs.conform",
   },
 
-  -- These are some examples, uncomment them if you want to see them work!
   {
     "neovim/nvim-lspconfig",
     config = function()
@@ -133,9 +132,6 @@ return {
     end,
   },
 
-  -- test new blink
-  -- { import = "nvchad.blink.lazyspec" },
-
   {
     "nvim-treesitter/nvim-treesitter",
     opts = {
@@ -173,10 +169,9 @@ return {
       debounce_delay = 1000,
       condition = function(buf)
         local fn = vim.fn
-        local utils = require("auto-save.utils.data")
+        local utils = require "auto-save.utils.data"
 
-        if fn.getbufvar(buf, "&modifiable") == 1 and
-            utils.not_in(fn.getbufvar(buf, "&filetype"), {}) then
+        if fn.getbufvar(buf, "&modifiable") == 1 and utils.not_in(fn.getbufvar(buf, "&filetype"), {}) then
           return true
         end
         return false
@@ -192,5 +187,14 @@ return {
         end,
       },
     },
+  },
+
+  {
+    "julienvincent/hunk.nvim",
+    cmd = { "DiffEditor" },
+    dependencies = { "MunifTanjim/nui.nvim" },
+    config = function()
+      require("hunk").setup()
+    end,
   },
 }
