@@ -21,6 +21,9 @@ return {
         server = {
           settings = {
             ["rust-analyzer"] = {
+              check = {
+                command = "clippy",
+              },
               inlayHints = {
                 enable = true,
                 showParameterNames = true,
