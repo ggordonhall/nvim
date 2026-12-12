@@ -100,9 +100,10 @@ return {
         suggestion = {
           enabled = true,
           auto_trigger = true,
-          debounce = 75,
+          debounce = 300,
           keymap = {
-            accept = "<Tab>",
+            -- Disable built-in accept; handled by smart <Tab> mapping below
+            accept = false,
             accept_word = false,
             accept_line = false,
             next = "<M-]>",
@@ -124,6 +125,25 @@ return {
         copilot_node_command = "node", -- Node.js version must be > 18.x
         server_opts_overrides = {},
       }
+
+      local function feed_tab()
+        vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Tab>", true, false, true), "n", false)
+      end
+
+      -- Smart <Tab>: accept a visible Copilot suggestion, otherwise a real tab.
+      -- When Copilot is disabled or no suggestion is shown, nothing is visible,
+      -- so <Tab> always falls back to inserting a literal tab.
+      vim.keymap.set("i", "<Tab>", function()
+        local suggestion = require "copilot.suggestion"
+        if suggestion.is_visible() then
+          suggestion.accept()
+        else
+          feed_tab()
+        end
+      end, { desc = "Copilot accept or literal Tab", silent = true })
+
+      -- Escape hatch: force a literal tab even when a suggestion is visible.
+      vim.keymap.set("i", "<S-Tab>", feed_tab, { desc = "Insert literal Tab", silent = true })
     end,
   },
 
@@ -137,6 +157,8 @@ return {
 
   {
     "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false,
     opts = {
       ensure_installed = {
         "vim",
@@ -160,16 +182,16 @@ return {
 
   {
     "okuuva/auto-save.nvim",
-    event = { "InsertLeave", "TextChanged" },
+    event = { "InsertLeave" },
     opts = {
       enabled = true,
       trigger_events = {
         immediate_save = { "BufLeave", "FocusLost" },
-        defer_save = { "InsertLeave", "TextChanged" },
+        defer_save = { "InsertLeave" },
         cancel_deferred_save = { "InsertEnter" },
       },
       write_all_buffers = false,
-      debounce_delay = 1000,
+      debounce_delay = 2000,
       condition = function(buf)
         local fn = vim.fn
         local utils = require "auto-save.utils.data"
@@ -190,14 +212,5 @@ return {
         end,
       },
     },
-  },
-
-  {
-    "julienvincent/hunk.nvim",
-    cmd = { "DiffEditor" },
-    dependencies = { "MunifTanjim/nui.nvim" },
-    config = function()
-      require("hunk").setup()
-    end,
   },
 }
